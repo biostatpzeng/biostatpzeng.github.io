@@ -2092,3 +2092,10 @@ address {
   }
 }
 
+
+.resources-page .home-section { max-width: 78ch; }
+.resources-page ul { padding-left: 24px; }
+.resources-page li + li { margin-top: 12px; }
+.resources-page sup { font-size: .72em; line-height: 0; }
+.resources-page em { font-weight: 600; color: var(--ink); }
+.resources-page .publication-note { font-size: 17px; color: var(--muted); }
