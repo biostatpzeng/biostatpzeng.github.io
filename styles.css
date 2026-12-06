@@ -2093,9 +2093,16 @@ address {
 }
 
 
-.resources-page .home-section { max-width: 78ch; }
-.resources-page ul { padding-left: 24px; }
-.resources-page li + li { margin-top: 12px; }
+.resource-citation h3 { margin: 0 0 8px; }
 .resources-page sup { font-size: .72em; line-height: 0; }
 .resources-page em { font-weight: 600; color: var(--ink); }
 .resources-page .publication-note { font-size: 17px; color: var(--muted); }
+
+@media (min-width: 1200px) {
+  .resource-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(28px, 3vw, 60px);
+    align-items: start;
+  }
+}
