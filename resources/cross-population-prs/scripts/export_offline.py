@@ -1,0 +1,86 @@
+"""Build the complete offline edition; raw manuscript sources are not required."""
+from pathlib import Path
+from lxml import html, etree
+from urllib.parse import urlsplit, unquote
+import argparse, base64, hashlib, json
+
+SITE = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--output', type=Path, required=True)
+args = parser.parse_args()
+def encoded(data): return base64.b64encode(data).decode('ascii')
+def js(value): return json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', '\u003c').replace('\u2028', '\u2028').replace('\u2029', '\u2029')
+def serial(el): return etree.tostring(el, method='html', encoding='unicode', with_tail=False)
+mime = {'.webp':'image/webp', '.png':'image/png', '.svg':'image/svg+xml', '.json':'application/json', '.tsv':'text/tab-separated-values;charset=utf-8', '.bib':'application/x-bibtex', '.txt':'text/plain;charset=utf-8'}
+css = '\n'.join((SITE/'assets'/name).read_text(encoding='utf8') for name in ('site.css', 'upgrade.css', 'lab-shell.css'))
+pages, assets, shared, aliases = {}, {}, {}, {}
+catalog = json.loads((SITE/'data/catalog.json').read_text(encoding='utf8'))
+def register(path):
+    rel = path.relative_to(SITE).as_posix()
+    if rel in aliases: return aliases[rel]
+    if rel=='data/catalog.json':
+        key=rel;assets[key]={'type':'application/json','kind':'catalog','name':'catalog.json'}
+    else:
+        key=rel;assets[key]={'type':mime.get(path.suffix,'application/octet-stream'),'data':encoded(path.read_bytes()),'name':path.name}
+    aliases[rel]=key
+    return key
+for file in sorted(SITE.rglob('*.html')):
+    if '.cache' in file.parts: continue
+    key=file.relative_to(SITE).as_posix();doc=html.parse(str(file));body=doc.find('body')
+    for el in body.xpath('.//img[@src]'):
+        parsed=urlsplit(el.get('src'))
+        if not parsed.scheme:
+            p=(file.parent/unquote(parsed.path)).resolve()
+            if p.is_file(): el.set('data-offline-image',register(p));el.attrib.pop('src',None)
+    for el in body.xpath('.//a[@href]'):
+        parsed=urlsplit(el.get('href'))
+        if not parsed.scheme and parsed.path:
+            p=(file.parent/unquote(parsed.path)).resolve()
+            if p.is_file() and p.suffix!='.html':
+                register(p)
+    for el in body.xpath('./div[@class="launch-screen"] | ./header | ./footer | ./div[@id="compare-tray"] | .//details[contains(@class,"note-details")]'):
+        text=serial(el);ident=hashlib.sha256(text.encode()).hexdigest()[:16];shared[ident]=text
+        stub=html.fragment_fromstring('<template data-shared="'+ident+'"></template>');stub.tail=el.tail;el.getparent().replace(el,stub)
+    pages[key]={'title':doc.findtext('.//title'),'base':body.get('data-base',''),'body':''.join(serial(c)+(c.tail or '') for c in body)}
+app=(SITE/'assets/app-v2.js').read_text(encoding='utf8')
+decision=(SITE/'assets/decision.js').read_text(encoding='utf8')
+assert '</script' not in (app+decision).lower()
+router=r'''
+const PAGES=__PAGES__,SHARED=__SHARED__,ASSETS=__ASSETS__,ALIASES=__ALIASES__;
+window.PRS_DATA=__CATALOG__;
+__DECISION__
+const nativeHistory=window.history;let current='index.html';
+const fallbackStorage={};const storage={getItem(k){try{return window.sessionStorage.getItem(k)}catch{return fallbackStorage[k]??null}},setItem(k,v){try{window.sessionStorage.setItem(k,v)}catch{fallbackStorage[k]=String(v)}}};
+function parseRoute(input){const u=new URL(input,'https://offline.local/'+current);return {pathname:u.pathname,search:u.search,hash:u.hash,href:u.href}}
+function routeKey(r){return r.pathname.replace(/^\//,'')+r.search+r.hash}
+const virtualHistory={replaceState(state,title,url){const loc=parseRoute(url);current=routeKey(loc);nativeHistory.replaceState(null,'','#/'+current)}};
+function initializePage(location,history,sessionStorage){__APP__}
+const assetURLs=new Map();
+function assetURL(key){
+ if(assetURLs.has(key))return assetURLs.get(key);const a=ASSETS[key];let bytes;
+ if(a.kind==='catalog')bytes=JSON.stringify(window.PRS_DATA,null,2);else{const bin=atob(a.data);bytes=Uint8Array.from(bin,c=>c.charCodeAt(0))}
+ const url=URL.createObjectURL(new Blob([bytes],{type:a.type}));assetURLs.set(key,url);return url;
+}
+function render(route){
+ const loc=parseRoute('/'+(route||'index.html').replace(/^\//,''));let key=loc.pathname.replace(/^\//,'');if(!key||key.endsWith('/'))key+='index.html';key=key.replace(/^(?:resources\/)?cross-population-prs\//,'');
+ const p=PAGES[key];if(!p){document.body.textContent='This page is not included in the offline edition.';return}
+ current=key+loc.search+loc.hash;document.title=p.title+' — Offline';document.body.dataset.base=p.base;document.body.innerHTML=p.body;
+ document.querySelectorAll('template[data-shared]').forEach(el=>el.outerHTML=SHARED[el.dataset.shared]);
+ document.querySelectorAll('[data-offline-image]').forEach(el=>el.src=assetURL(el.dataset.offlineImage));
+ initializePage({pathname:'/'+key,search:loc.search,hash:loc.hash},virtualHistory,storage);
+ document.body.dataset.offlineReady='false';requestAnimationFrame(()=>{const id=decodeURIComponent(loc.hash.slice(1));if(id)document.getElementById(id)?.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,left:0,behavior:'instant'});document.body.dataset.offlineReady=key});
+}
+document.addEventListener('click',event=>{
+ const a=event.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href');if(!href||/^(?:https?:|mailto:|tel:|data:|blob:)/i.test(href))return;
+ const loc=parseRoute(href);let path=loc.pathname.replace(/^\//,'');path=path.replace(/^(?:resources\/)?cross-population-prs\//,'');
+ if(ALIASES[path]){event.preventDefault();const key=ALIASES[path],asset=ASSETS[key],url=assetURL(key);if(a.hasAttribute('download')){const link=document.createElement('a');link.href=url;link.download=asset.name;link.click()}else window.open(url,'_blank','noopener');return}
+ if(PAGES[path]){event.preventDefault();const route=path+loc.search+loc.hash;if(route===current)render(route);else window.location.hash='/'+route}
+});
+window.addEventListener('hashchange',()=>render(location.hash.startsWith('#/')?location.hash.slice(2):'index.html'));
+render(location.hash.startsWith('#/')?location.hash.slice(2):'index.html');
+'''
+for key,value in [('__PAGES__',js(pages)),('__SHARED__',js(shared)),('__ASSETS__',js(assets)),('__ALIASES__',js(aliases)),('__CATALOG__',js(catalog)),('__DECISION__',decision),('__APP__',app)]: router=router.replace(key,value)
+favicon='data:image/png;base64,'+encoded((SITE/'assets/zenglab-favicon.png').read_bytes())
+result='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cross-population PRS — Offline</title><link rel="icon" href="'+favicon+'"><style>'+css+'</style></head><body id="top"><noscript>Enable JavaScript to use the offline website.</noscript><script>'+router+'</script></body></html>'
+target=args.output.resolve();temp=target.with_name(target.stem+'.tmp.html');temp.write_text(result,encoding='utf8');temp.replace(target)
+print(json.dumps({'file':str(target),'size_mb':round(target.stat().st_size/1024**2,2),'pages':len(pages),'shared_fragments':len(shared),'assets':len(assets),'image_mimes':[a['type'] for a in assets.values() if a['type'].startswith('image/')]}))

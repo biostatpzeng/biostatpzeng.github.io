@@ -2098,11 +2098,6 @@ address {
 .resources-page em { font-weight: 600; color: var(--ink); }
 .resources-page .publication-note { font-size: 17px; color: var(--muted); }
 
-@media (min-width: 1200px) {
-  .resource-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(28px, 3vw, 60px);
-    align-items: start;
-  }
+.resource-citation {
+  margin-top: 24px;
 }

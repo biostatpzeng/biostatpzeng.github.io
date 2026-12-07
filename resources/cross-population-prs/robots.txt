@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://biostatpzeng.github.io/resources/cross-population-prs/sitemap.xml

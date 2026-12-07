@@ -1,0 +1,85 @@
+﻿Year	Title	Journal	DOI	Category
+2026	An efficient LASSO framework for admixture-aware polygenic scores.	HGG Adv	10.1016/j.xhgg.2026.100628	Original method papers
+2026	Biobank-Scale Polygenic Prediction in Admixed Populations Using Local Ancestry via the Group Lasso.	bioRxiv	10.64898/2026.03.14.711808	Original method papers
+2026	DiscoDivas: Leveraging genetic-ancestry continuum information to interpolate PRS for admixed populations.	Am J Hum Genet	10.1016/j.ajhg.2026.05.006	Original method papers
+2026	Improving polygenic score prediction for underrepresented groups through transfer learning.	Nat Commun	10.1038/s41467-026-68696-7	Original method papers
+2026	Integrating common and rare variants improves polygenic risk prediction across diverse populations.	Nat Commun	10.1038/s41467-026-72185-2	Original method papers
+2026	MIXPRS enables multi-population and multi-method polygenic risk scores using summary statistics.	Nat Genet	10.1038/s41588-026-02637-4	Original method papers
+2026	Multi-trait and multi-ancestry genetic analysis of comorbid lung diseases and traits improves genetic discovery and polygenic risk prediction	Nat Genet	10.1038/s41588-025-02470-1	Original method papers
+2026	PRANA: A Deep Learning Method for Adapting Polygenic Risk Scores to Diverse Ethnic Groups	medRxiv	10.64898/2026.07.12.26357860	Original method papers
+2026	Regularized ensemble polygenic risk prediction with GWAS summary statistics	Nat Genet	10.1038/s41588-026-02844-z	Original method papers
+2026	S4-multi: Enhancing polygenic score prediction in ancestrally diverse populations.	HGG Adv	10.1016/j.xhgg.2025.100551	Original method papers
+2026	Scalable penalized regression boosts accuracy and computational efficiency for single- and cross-ancestry polygenic prediction	Research Square	10.21203/rs.3.rs-10235713/v1	Original method papers
+2026	SPLENDID incorporates continuous genetic ancestry in biobank-scale data to improve polygenic risk prediction across diverse populations.	Nat Methods	10.1038/s41592-026-03235-2	Original method papers
+2025	JointPRS: A data-adaptive framework for multi-population genetic risk prediction incorporating genetic correlation.	Nat Commun	10.1038/s41467-025-59243-x	Original method papers
+2025	Leveraging local ancestry and cross-ancestry genetic architecture to improve genetic prediction of complex traits in admixed populations.	Am J Hum Genet	10.1016/j.ajhg.2025.06.010	Original method papers
+2025	MAP-PRS: Multi-Ancestry Portfolio-Based Polygenic Risk Scores.	bioRxiv	10.1101/2025.10.15.682516	Original method papers
+2025	Polygenic prediction for underrepresented populations through transfer learning by utilizing genetic similarity shared with European populations.	Brief Bioinform	10.1093/bib/bbaf048	Original method papers
+2025	PRISM: ancestry-aware integration of tissue-specific genomic annotations enhances the transferability of polygenic scores.	bioRxiv	10.1101/2025.11.13.688144	Original method papers
+2025	PTL-PRS: an R package for transfer learning of polygenic risk scores with pseudovalidation.	Bioinformatics	10.1093/bioinformatics/btaf540	Original method papers
+2024	A Stacking Framework for Polygenic Risk Prediction in Admixed Individuals	medRxiv	10.1101/2024.01.31.24302103	Original method papers
+2024	An ensemble penalized regression method for multi-ancestry polygenic risk prediction.	Nat Commun	10.1038/s41467-024-47357-7	Original method papers
+2024	BridgePRS leverages shared genetic effects across ancestries to increase polygenic risk score portability.	Nat Genet	10.1038/s41588-023-01583-9	Original method papers
+2024	Enhancing portability of trans-ancestral polygenic risk scores through tissue-specific functional genomic data integration.	PLoS Genet	10.1371/journal.pgen.1011356	Original method papers
+2024	Haplotype function score improves biological interpretation and cross-ancestry polygenic prediction of human complex traits	Elife	10.7554/eLife.92574	Original method papers
+2024	Improving polygenic risk prediction in admixed populations by explicitly modeling ancestral-differential effects via GAUDI.	Nat Commun	10.1038/s41467-024-45135-z	Original method papers
+2024	Integrative polygenic risk score improves the prediction accuracy of complex traits and diseases.	Cell Genom	10.1016/j.xgen.2024.100523	Original method papers
+2024	Leveraging functional genomic annotations and genome coverage to improve polygenic prediction of complex traits within and between ancestries.	Nat Genet	10.1038/s41588-024-01704-y	Original method papers
+2024	Multi-ancestry polygenic risk scores using phylogenetic regularization.	bioRxiv	10.1101/2024.02.14.580313	Original method papers
+2024	MultiPopPred: A Trans-Ethnic Disease Risk Prediction Method, and its Application to the South Asian Population	bioRxiv	10.1101/2024.11.26.625410	Original method papers
+2024	MUSSEL: Enhanced Bayesian polygenic risk prediction leveraging information across multiple ancestry groups.	Cell Genom	10.1016/j.xgen.2024.100539	Original method papers
+2024	shaPRS: Leveraging shared genetic effects across traits or ancestries improves accuracy of polygenic scores.	Am J Hum Genet	10.1016/j.ajhg.2024.04.009	Original method papers
+2023	A new method for multiancestry polygenic prediction improves performance across diverse populations.	Nat Genet	10.1038/s41588-023-01501-z	Original method papers
+2023	Power of inclusion: Enhancing polygenic prediction with admixed individuals	Am J Hum Genet	10.1016/j.ajhg.2023.09.013	Original method papers
+2023	Quantifying portable genetic effects and improving cross-ancestry genetic prediction with GWAS summary statistics.	Nat Commun	10.1038/s41467-023-36544-7	Original method papers
+2023	SDPRX: A statistical method for cross-population prediction of complex traits.	Am J Hum Genet	10.1016/j.ajhg.2022.11.007	Original method papers
+2022	Improving polygenic prediction in ancestrally diverse populations.	Nat Genet	10.1038/s41588-022-01054-7	Original method papers
+2022	Incorporating family history of disease improves polygenic risk scores in diverse populations.	Cell Genom	10.1016/j.xgen.2022.100152	Original method papers
+2022	Leveraging fine-mapping and multipopulation training data to improve cross-population polygenic risk scores.	Nat Genet	10.1038/s41588-022-01036-9	Original method papers
+2022	Multiethnic polygenic risk prediction in diverse populations through transfer learning.	Front Genet	10.3389/fgene.2022.906965	Original method papers
+2022	Polygenic transcriptome risk scores (PTRS) can improve portability of polygenic risk scores across ancestries.	Genome Biol	10.1186/s13059-021-02591-w	Original method papers
+2022	The construction of cross-population polygenic risk scores using transfer learning.	Am J Hum Genet	10.1016/j.ajhg.2022.09.010	Original method papers
+2022	XPXP: improving polygenic prediction by cross-population and cross-phenotype analysis.	Bioinformatics	10.1093/bioinformatics/btac029	Original method papers
+2021	A unified framework for cross-population trait prediction by leveraging the genetic correlation of polygenic traits.	Am J Hum Genet	10.1016/j.ajhg.2021.03.002	Original method papers
+2020	Ancestry deconvolution and partial polygenic score can improve susceptibility predictions in recently admixed individuals	Nat Commun	10.1038/s41467-020-15464-w	Original method papers
+2020	Improving the trans-ancestry portability of polygenic risk scores by prioritizing variants in predicted cell-type-specific regulatory elements.	Nat Genet	10.1038/s41588-020-00740-8	Original method papers
+2017	Leveraging Multi-ethnic Evidence for Risk Assessment of Quantitative Traits in Minority Populations.	Am J Hum Genet	10.1016/j.ajhg.2017.06.015	Original method papers
+2017	Multiethnic polygenic risk scores improve risk prediction in diverse populations.	Genet Epidemiol	10.1002/gepi.22083	Original method papers
+2015	Explicit Modeling of Ancestry Improves Polygenic Risk Scores and BLUP Prediction.	Genet Epidemiol	10.1002/gepi.21906	Original method papers
+2026	A family-aware All of Us benchmark for polygenic prediction and genomic machine learning	medRxiv	10.64898/2026.10.22.26366229	Benchmark studies
+2026	All of Us diversity and scale yield context-dependent improvements in polygenic prediction.	Nat Genet	10.1038/s41588-026-02734-4	Benchmark studies
+2026	Alzheimer’s Polygenic Risk Scores Are Not Interchangeable: Evidence from 1,752 Models	medRxiv	10.64898/2026.09.02.26362060	Benchmark studies
+2026	An interpretable omnigenic neural network architecture for the human genome	medRxiv	10.64898/2026.07.28.26359187	Benchmark studies
+2026	Associations of polygenic risk scores for type 2 diabetes with metabolic measures in Pacific Islanders from Guam and Saipan.	J Hum Genet	10.1038/s10038-026-01474-x	Benchmark studies
+2026	Comprehensive benchmarking single and multi ancestry polygenic score methods with the PGS-hub platform.	Nat Commun	10.1038/s41467-026-68599-7	Benchmark studies
+2026	Cross-ancestry performance of Parkinson’s disease polygenic risk scores in admixed Latin American populations	medRxiv	10.64898/2026.03.02.26347226	Benchmark studies
+2026	Cross-Ancestry Polygenic Prediction: Comparing Methods and Assessing Transferability Across Traits.	Genet Epidemiol	10.1002/gepi.70029	Benchmark studies
+2026	Cross‐Ancestry Polygenic Prediction of Bipolar Disorder and Obsessive‐Compulsive Disorder in India	Am J Med Genet B Neuropsychiatr Genet	10.1002/ajmg.b.70037	Benchmark studies
+2026	Evaluating Individual Level Performance of Polygenic Risk Scores Using Early Onset High Genetic Risk Coronary Artery Disease as a Benchmark.	medRxiv	10.64898/2026.04.16.26350801	Benchmark studies
+2026	Evaluation of functional annotation-informed and ancestry-specific polygenic risk scores for ischemic stroke.	Front Bioinform	10.3389/fbinf.2026.1875388	Benchmark studies
+2026	Performance of different polygenic risk scores for breast cancer risk prediction: in-depth evaluations across large UK and Australian cohorts.	Eur J Hum Genet	10.1038/s41431-025-02003-8	Benchmark studies
+2026	Polygenic Risk Scores for Incident Dementia in the Multi-Ethnic Study of Atherosclerosis.	Genet Epidemiol	10.1002/gepi.70046	Benchmark studies
+2025	Assessment of polygenic risk score performance in East Asian populations for ten common diseases.	Commun Biol	10.1038/s42003-025-07767-9	Benchmark studies
+2025	Comparison of methods for building polygenic scores for diverse populations.	HGG Adv	10.1016/j.xhgg.2024.100355	Benchmark studies
+2025	Comparison of polygenic risk scores for type 2 diabetes developed from different ancestry groups.	NPJ Metab Health Dis	10.1038/s44324-025-00059-0	Benchmark studies
+2025	Differential results of genetic risk scoring for multiple sclerosis in European and African American populations.	Mult Scler	10.1177/13524585251377607	Benchmark studies
+2025	Evaluating Performance and Agreement of Coronary Heart Disease Polygenic Risk Scores.	JAMA	10.1001/jama.2024.23784	Benchmark studies
+2025	Evaluating polygenic risk score prediction performance for Alzheimer's disease in a population-based Hispanic cohort using single- and multi-ancestry models.	Lancet Reg Health Am	10.1016/j.lana.2025.101198	Benchmark studies
+2025	Evaluation of diverse polygenic risk score models for lung cancer in a small-scale Chinese cohort.	Front Genet	10.3389/fgene.2025.1646997	Benchmark studies
+2025	Instability of high polygenic risk classification and mitigation by integrative scoring.	Nat Commun	10.1038/s41467-025-56945-0	Benchmark studies
+2025	Leveraging global genetics resources to enhance polygenic prediction across ancestrally diverse populations.	HGG Adv	10.1016/j.xhgg.2025.100482	Benchmark studies
+2025	Optimization of multi-ancestry polygenic risk score disease prediction models.	Sci Rep	10.1038/s41598-025-02903-1	Benchmark studies
+2025	Polygenic risk scores for prostate cancer: Comparative evaluations in UK and Australian cohorts.	HGG Adv	10.1016/j.xhgg.2025.100477	Benchmark studies
+2025	Risk score roulette: A cautionary tale of polygenic risk score reliability.	J Alzheimers Dis	10.1177/13872877251375098	Benchmark studies
+2025	The accuracy of polygenic score models for BMI and Type II diabetes in the Native Hawaiian population.	Commun Biol	10.1038/s42003-025-08050-7	Benchmark studies
+2024	Benchmarking multi-ancestry prostate cancer polygenic risk scores in a real-world cohort.	PLoS Comput Biol	10.1371/journal.pcbi.1011990	Benchmark studies
+2024	Multi-ancestry polygenic risk scores for venous thromboembolism.	Hum Mol Genet	10.1093/hmg/ddae097	Benchmark studies
+2024	Polygenic risk score portability for common diseases across genetically diverse populations.	Hum Genomics	10.1186/s40246-024-00664-y	Benchmark studies
+2023	Comparing Pruning and Thresholding with Continuous Shrinkage Polygenic Score Methods in a Large Sample of Ancestrally Diverse Adolescents from the ABCD Study®.	Behav Genet	10.1007/s10519-023-10139-w	Benchmark studies
+2023	Evaluating approaches for constructing polygenic risk scores for prostate cancer in men of African and European ancestry.	Am J Hum Genet	10.1016/j.ajhg.2023.05.010	Benchmark studies
+2023	Evaluating the use of blood pressure polygenic risk scores across race/ethnic background groups.	Nat Commun	10.1038/s41467-023-38990-9	Benchmark studies
+2023	Evaluation of optimal methods and ancestries for calculating polygenic risk scores in East Asian population.	Sci Rep	10.1038/s41598-023-45859-w	Benchmark studies
+2023	Polygenic prediction across populations is influenced by ancestry, genetic architecture, and methodology.	Cell Genom	10.1016/j.xgen.2023.100408	Benchmark studies
+2023	Polygenic risk scores for prediction of breast cancer in Korean women.	Int J Epidemiol	10.1093/ije/dyac206	Benchmark studies
+2022	Assessing polygenic risk score models for applications in populations with under-represented genomics data: an example of Vietnam.	Brief Bioinform	10.1093/bib/bbac459	Benchmark studies
+2022	Polygenic risk scores for prediction of breast cancer risk in Asian populations.	Genet Med	10.1016/j.gim.2021.11.008	Benchmark studies
