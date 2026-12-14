@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo-zenglab-favicon.png" type="image/png">
   <link rel="preload" href="assets/logo-zenglab-loader.png" as="image">
   <link rel="preload" href="assets/logo-zenglab-web.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=8c35bd3805b4">
+  <link rel="stylesheet" href="styles.css?v=visits2">
 </head>
 <body id="top">
   <div class="launch-screen" role="status" aria-label="Loading ZengLab">
@@ -174,15 +174,36 @@
   <footer class="site-footer">
     <span>&copy; 2026 ZengLab.</span>
     <span class="footer-links">
-      <span class="visitor-counter" aria-label="Website visits">
-        <span class="visitor-counter-label">Visits</span>
-        <span class="visitor-counter-value" ns="biostatpzeng.github.io" noIcon="true" noLink="true" bg="transparent" color="#254f78" label="visits" style="min-height:28px">Visits</span>
+      <span class="visitor-counter" hidden title="Homepage views since December 14, 2026">
+        Visits <strong id="visit-count"></strong>
       </span>
       <span>Built for GitHub Pages.</span>
       <a class="back-to-top" href="#top">Top</a>
     </span>
   </footer>
-  <script src="https://counterapi.com/c.js?ns=biostatpzeng.github.io" async></script>
+  <script>
+    async function showVisits() {
+      if (location.hostname !== 'biostatpzeng.github.io') return;
+      const counter = document.getElementById('visit-count');
+      try {
+        const response = await fetch('https://api.visitorbadge.io/api/visitors?path=biostatpzeng.github.io&label=Visits', {
+          cache: 'no-store',
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer'
+        });
+        if (!response.ok) return;
+        const badge = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+        const label = badge.documentElement.getAttribute('aria-label');
+        const count = label?.match(/^visits: ([0-9,]+)$/i);
+        if (!count) return;
+        counter.textContent = Number(count[1].replaceAll(',', '')).toLocaleString('en-US');
+        counter.parentElement.hidden = false;
+      } catch {
+        // Leave the counter hidden when the service is unreachable.
+      }
+    }
+    showVisits();
+  </script>
 </body>
 </html>
 

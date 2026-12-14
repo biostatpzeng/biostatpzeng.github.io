@@ -2102,7 +2102,20 @@ address {
   margin-top: 24px;
 }
 
+.visitor-counter:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 13px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #f5f8fb;
+  color: var(--muted);
+  white-space: nowrap;
+}
 
-.visitor-counter { display: inline-flex; align-items: center; gap: 9px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
-.visitor-counter-label { color: var(--muted); font-size: 14px; }
-.visitor-counter-value { min-height: 24px; color: #254f78; font-size: 14px; font-variant-numeric: tabular-nums; }
+#visit-count {
+  color: #193e65;
+  font: bold 19px Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
