@@ -2104,7 +2104,7 @@ address {
 
 .visitor-counter:not([hidden]) {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 9px;
   padding: 4px 13px;
   border: 1px solid var(--line);
@@ -2116,6 +2116,6 @@ address {
 
 #visit-count {
   color: #193e65;
-  font: bold 19px Georgia, serif;
-  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
 }
